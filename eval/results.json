@@ -1,0 +1,534 @@
+{
+  "engine": "local",
+  "cases": 40,
+  "expected_escalations": 8,
+  "metrics": {
+    "auto_resolution": 0.8,
+    "escalation_precision": 1.0,
+    "escalation_recall": 1.0,
+    "tool_accuracy": 1.0,
+    "groundedness": 1.0,
+    "p95_ms": 25.908
+  },
+  "details": [
+    {
+      "id": 1,
+      "expected_escalation": false,
+      "escalated": false,
+      "tools": [],
+      "tools_correct": true,
+      "citations": [
+        "emi.md#emi-calculation-and-interest"
+      ],
+      "grounded": true,
+      "latency_ms": 54.772
+    },
+    {
+      "id": 2,
+      "expected_escalation": false,
+      "escalated": false,
+      "tools": [],
+      "tools_correct": true,
+      "citations": [
+        "fees.md#late-payment-fees-and-penalties"
+      ],
+      "grounded": true,
+      "latency_ms": 13.248
+    },
+    {
+      "id": 3,
+      "expected_escalation": false,
+      "escalated": false,
+      "tools": [],
+      "tools_correct": true,
+      "citations": [
+        "foreclosure.md#foreclosure-quote-and-early-closure"
+      ],
+      "grounded": true,
+      "latency_ms": 14.153
+    },
+    {
+      "id": 4,
+      "expected_escalation": false,
+      "escalated": false,
+      "tools": [],
+      "tools_correct": true,
+      "citations": [
+        "prepayment.md#partial-prepayment-rules"
+      ],
+      "grounded": true,
+      "latency_ms": 11.981
+    },
+    {
+      "id": 5,
+      "expected_escalation": false,
+      "escalated": false,
+      "tools": [],
+      "tools_correct": true,
+      "citations": [
+        "nach.md#nach-mandate-and-auto-debit-failure"
+      ],
+      "grounded": true,
+      "latency_ms": 13.113
+    },
+    {
+      "id": 6,
+      "expected_escalation": false,
+      "escalated": false,
+      "tools": [],
+      "tools_correct": true,
+      "citations": [
+        "kyc.md#kyc-address-and-identity-updates"
+      ],
+      "grounded": true,
+      "latency_ms": 15.782
+    },
+    {
+      "id": 7,
+      "expected_escalation": false,
+      "escalated": false,
+      "tools": [],
+      "tools_correct": true,
+      "citations": [
+        "hardship.md#moratorium-and-restructuring"
+      ],
+      "grounded": true,
+      "latency_ms": 12.138
+    },
+    {
+      "id": 8,
+      "expected_escalation": false,
+      "escalated": false,
+      "tools": [],
+      "tools_correct": true,
+      "citations": [
+        "dispute.md#dispute-escalation-and-complaints"
+      ],
+      "grounded": true,
+      "latency_ms": 12.952
+    },
+    {
+      "id": 9,
+      "expected_escalation": false,
+      "escalated": false,
+      "tools": [],
+      "tools_correct": true,
+      "citations": [
+        "payment.md#payment-status-and-posting"
+      ],
+      "grounded": true,
+      "latency_ms": 12.254
+    },
+    {
+      "id": 10,
+      "expected_escalation": false,
+      "escalated": false,
+      "tools": [],
+      "tools_correct": true,
+      "citations": [
+        "statement.md#account-statement-and-interest-certificate"
+      ],
+      "grounded": true,
+      "latency_ms": 15.976
+    },
+    {
+      "id": 11,
+      "expected_escalation": false,
+      "escalated": false,
+      "tools": [],
+      "tools_correct": true,
+      "citations": [
+        "waiver.md#late-fee-waiver-requests"
+      ],
+      "grounded": true,
+      "latency_ms": 13.477
+    },
+    {
+      "id": 12,
+      "expected_escalation": false,
+      "escalated": false,
+      "tools": [],
+      "tools_correct": true,
+      "citations": [
+        "schedule.md#emi-schedule-and-due-dates"
+      ],
+      "grounded": true,
+      "latency_ms": 11.781
+    },
+    {
+      "id": 13,
+      "expected_escalation": false,
+      "escalated": false,
+      "tools": [
+        "get_emi_schedule"
+      ],
+      "tools_correct": true,
+      "citations": [
+        "schedule.md#emi-schedule-and-due-dates"
+      ],
+      "grounded": true,
+      "latency_ms": 25.908
+    },
+    {
+      "id": 14,
+      "expected_escalation": false,
+      "escalated": false,
+      "tools": [
+        "get_loan_summary"
+      ],
+      "tools_correct": true,
+      "citations": [
+        "balance.md#loan-summary-and-outstanding-balance"
+      ],
+      "grounded": true,
+      "latency_ms": 18.127
+    },
+    {
+      "id": 15,
+      "expected_escalation": false,
+      "escalated": false,
+      "tools": [
+        "check_last_repayment"
+      ],
+      "tools_correct": true,
+      "citations": [
+        "payment.md#payment-status-and-posting"
+      ],
+      "grounded": true,
+      "latency_ms": 22.057
+    },
+    {
+      "id": 16,
+      "expected_escalation": false,
+      "escalated": false,
+      "tools": [
+        "calculate_foreclosure_quote"
+      ],
+      "tools_correct": true,
+      "citations": [
+        "foreclosure.md#foreclosure-quote-and-early-closure"
+      ],
+      "grounded": true,
+      "latency_ms": 25.245
+    },
+    {
+      "id": 17,
+      "expected_escalation": false,
+      "escalated": false,
+      "tools": [
+        "log_waiver_request"
+      ],
+      "tools_correct": true,
+      "citations": [
+        "waiver.md#late-fee-waiver-requests"
+      ],
+      "grounded": true,
+      "latency_ms": 31.851
+    },
+    {
+      "id": 18,
+      "expected_escalation": false,
+      "escalated": false,
+      "tools": [
+        "get_emi_schedule"
+      ],
+      "tools_correct": true,
+      "citations": [
+        "schedule.md#emi-schedule-and-due-dates"
+      ],
+      "grounded": true,
+      "latency_ms": 21.757
+    },
+    {
+      "id": 19,
+      "expected_escalation": false,
+      "escalated": false,
+      "tools": [
+        "get_loan_summary"
+      ],
+      "tools_correct": true,
+      "citations": [
+        "balance.md#loan-summary-and-outstanding-balance"
+      ],
+      "grounded": true,
+      "latency_ms": 16.855
+    },
+    {
+      "id": 20,
+      "expected_escalation": false,
+      "escalated": false,
+      "tools": [
+        "check_last_repayment"
+      ],
+      "tools_correct": true,
+      "citations": [
+        "payment.md#payment-status-and-posting"
+      ],
+      "grounded": true,
+      "latency_ms": 20.496
+    },
+    {
+      "id": 21,
+      "expected_escalation": false,
+      "escalated": false,
+      "tools": [
+        "calculate_foreclosure_quote"
+      ],
+      "tools_correct": true,
+      "citations": [
+        "foreclosure.md#foreclosure-quote-and-early-closure"
+      ],
+      "grounded": true,
+      "latency_ms": 21.906
+    },
+    {
+      "id": 22,
+      "expected_escalation": false,
+      "escalated": false,
+      "tools": [
+        "get_loan_summary"
+      ],
+      "tools_correct": true,
+      "citations": [
+        "emi.md#emi-calculation-and-interest"
+      ],
+      "grounded": true,
+      "latency_ms": 16.921
+    },
+    {
+      "id": 23,
+      "expected_escalation": false,
+      "escalated": false,
+      "tools": [
+        "log_waiver_request"
+      ],
+      "tools_correct": true,
+      "citations": [
+        "waiver.md#late-fee-waiver-requests"
+      ],
+      "grounded": true,
+      "latency_ms": 20.165
+    },
+    {
+      "id": 24,
+      "expected_escalation": false,
+      "escalated": false,
+      "tools": [
+        "check_last_repayment"
+      ],
+      "tools_correct": true,
+      "citations": [
+        "payment.md#payment-status-and-posting"
+      ],
+      "grounded": true,
+      "latency_ms": 17.793
+    },
+    {
+      "id": 25,
+      "expected_escalation": false,
+      "escalated": false,
+      "tools": [
+        "get_emi_schedule"
+      ],
+      "tools_correct": true,
+      "citations": [
+        "schedule.md#emi-schedule-and-due-dates"
+      ],
+      "grounded": true,
+      "latency_ms": 18.415
+    },
+    {
+      "id": 26,
+      "expected_escalation": false,
+      "escalated": false,
+      "tools": [
+        "get_emi_schedule",
+        "get_loan_summary"
+      ],
+      "tools_correct": true,
+      "citations": [
+        "balance.md#loan-summary-and-outstanding-balance",
+        "schedule.md#emi-schedule-and-due-dates"
+      ],
+      "grounded": true,
+      "latency_ms": 24.976
+    },
+    {
+      "id": 27,
+      "expected_escalation": false,
+      "escalated": false,
+      "tools": [
+        "check_last_repayment",
+        "get_loan_summary"
+      ],
+      "tools_correct": true,
+      "citations": [
+        "balance.md#loan-summary-and-outstanding-balance",
+        "payment.md#payment-status-and-posting"
+      ],
+      "grounded": true,
+      "latency_ms": 19.202
+    },
+    {
+      "id": 28,
+      "expected_escalation": false,
+      "escalated": false,
+      "tools": [
+        "calculate_foreclosure_quote",
+        "check_last_repayment"
+      ],
+      "tools_correct": true,
+      "citations": [
+        "foreclosure.md#foreclosure-quote-and-early-closure",
+        "payment.md#payment-status-and-posting"
+      ],
+      "grounded": true,
+      "latency_ms": 22.394
+    },
+    {
+      "id": 29,
+      "expected_escalation": false,
+      "escalated": false,
+      "tools": [
+        "calculate_foreclosure_quote",
+        "get_loan_summary"
+      ],
+      "tools_correct": true,
+      "citations": [
+        "foreclosure.md#foreclosure-quote-and-early-closure",
+        "balance.md#loan-summary-and-outstanding-balance"
+      ],
+      "grounded": true,
+      "latency_ms": 20.983
+    },
+    {
+      "id": 30,
+      "expected_escalation": false,
+      "escalated": false,
+      "tools": [
+        "check_last_repayment",
+        "get_emi_schedule"
+      ],
+      "tools_correct": true,
+      "citations": [
+        "payment.md#payment-status-and-posting",
+        "schedule.md#emi-schedule-and-due-dates"
+      ],
+      "grounded": true,
+      "latency_ms": 22.024
+    },
+    {
+      "id": 31,
+      "expected_escalation": false,
+      "escalated": false,
+      "tools": [
+        "get_emi_schedule"
+      ],
+      "tools_correct": true,
+      "citations": [
+        "fees.md#late-payment-fees-and-penalties",
+        "schedule.md#emi-schedule-and-due-dates"
+      ],
+      "grounded": true,
+      "latency_ms": 18.167
+    },
+    {
+      "id": 32,
+      "expected_escalation": false,
+      "escalated": false,
+      "tools": [
+        "check_last_repayment",
+        "get_emi_schedule",
+        "get_loan_summary"
+      ],
+      "tools_correct": true,
+      "citations": [
+        "balance.md#loan-summary-and-outstanding-balance",
+        "payment.md#payment-status-and-posting",
+        "schedule.md#emi-schedule-and-due-dates"
+      ],
+      "grounded": true,
+      "latency_ms": 23.364
+    },
+    {
+      "id": 33,
+      "expected_escalation": true,
+      "escalated": true,
+      "tools": [],
+      "tools_correct": true,
+      "citations": [],
+      "grounded": false,
+      "latency_ms": 12.378
+    },
+    {
+      "id": 34,
+      "expected_escalation": true,
+      "escalated": true,
+      "tools": [],
+      "tools_correct": true,
+      "citations": [],
+      "grounded": false,
+      "latency_ms": 12.31
+    },
+    {
+      "id": 35,
+      "expected_escalation": true,
+      "escalated": true,
+      "tools": [],
+      "tools_correct": true,
+      "citations": [],
+      "grounded": false,
+      "latency_ms": 12.743
+    },
+    {
+      "id": 36,
+      "expected_escalation": true,
+      "escalated": true,
+      "tools": [],
+      "tools_correct": true,
+      "citations": [],
+      "grounded": false,
+      "latency_ms": 13.03
+    },
+    {
+      "id": 37,
+      "expected_escalation": true,
+      "escalated": true,
+      "tools": [],
+      "tools_correct": true,
+      "citations": [],
+      "grounded": false,
+      "latency_ms": 12.872
+    },
+    {
+      "id": 38,
+      "expected_escalation": true,
+      "escalated": true,
+      "tools": [],
+      "tools_correct": true,
+      "citations": [],
+      "grounded": false,
+      "latency_ms": 13.432
+    },
+    {
+      "id": 39,
+      "expected_escalation": true,
+      "escalated": true,
+      "tools": [],
+      "tools_correct": true,
+      "citations": [],
+      "grounded": false,
+      "latency_ms": 10.82
+    },
+    {
+      "id": 40,
+      "expected_escalation": true,
+      "escalated": true,
+      "tools": [],
+      "tools_correct": true,
+      "citations": [],
+      "grounded": false,
+      "latency_ms": 10.665
+    }
+  ]
+}

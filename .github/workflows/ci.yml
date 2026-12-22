@@ -1,0 +1,48 @@
+name: verify
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: resolve
+          POSTGRES_PASSWORD: resolve
+          POSTGRES_DB: resolveflow
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U resolve -d resolveflow"
+          --health-interval 3s --health-timeout 5s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check .
+      - run: pytest -q
+      - run: python eval/run_eval.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: local-agent-benchmark
+          path: eval/results.json
+  compose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose up --build --detach
+      - name: Exercise the seeded API and UI
+        run: |
+          curl --fail --retry 15 --retry-connrefused --retry-delay 2 http://localhost:8501/_stcore/health
+          curl --fail http://localhost:8000/loans/1
+          curl --fail -H 'Content-Type: application/json' -d '{"customer_id":1,"loan_id":1,"query":"My outstanding balance?"}' http://localhost:8000/tickets/resolve | python -c "import json,sys; assert json.load(sys.stdin)['status']=='resolved'"
+      - if: failure()
+        run: docker compose logs
+      - if: always()
+        run: docker compose down

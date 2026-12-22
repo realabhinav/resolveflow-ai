@@ -1,0 +1,59 @@
+name: resolveflow-ai
+x-app: &app
+  build: .
+  init: true
+x-db: &db
+  DATABASE_URL: postgresql+psycopg://resolve:resolve@db:5432/resolveflow
+
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: resolve
+      POSTGRES_PASSWORD: resolve
+      POSTGRES_DB: resolveflow
+    volumes:
+      - ledger:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U resolve -d resolveflow"]
+      interval: 3s
+      timeout: 4s
+      retries: 20
+  seed:
+    <<: *app
+    environment: *db
+    command: ["python", "scripts/seed_db.py"]
+    depends_on:
+      db:
+        condition: service_healthy
+  api:
+    <<: *app
+    environment:
+      <<: *db
+      API_KEY: ${API_KEY:-}
+      LLM_PROVIDER: ${LLM_PROVIDER:-local}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4.1-mini}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.5-flash}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+    depends_on:
+      seed:
+        condition: service_completed_successfully
+    ports: ["127.0.0.1:8000:8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os,urllib.request as u; u.urlopen(u.Request('http://localhost:8000/health',headers={'X-API-Key':os.getenv('API_KEY','')}),timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+  dashboard:
+    <<: *app
+    command: ["streamlit", "run", "dashboard.py", "--server.address=0.0.0.0", "--server.headless=true"]
+    environment:
+      API_URL: http://api:8000
+      API_KEY: ${API_KEY:-}
+    depends_on:
+      api:
+        condition: service_healthy
+    ports: ["127.0.0.1:8501:8501"]
+volumes:
+  ledger:
