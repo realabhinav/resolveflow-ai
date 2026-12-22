@@ -131,7 +131,7 @@ docker compose exec api python eval/run_eval.py
 docker compose cp api:/app/eval/results.json eval/results.json
 ```
 
-[CI](.github/workflows/ci.yml) runs lint, pytest and the benchmark against PostgreSQL 16, uploads the measured JSON and checks the Compose startup sequence, seeded API, ticket resolution and Streamlit health. Tests include parallel payment attempts, duplicate keys, rollback, rounding, guardrails, citations and mocked provider contracts.
+[CI](.github/workflows/ci.yml) runs lint, pytest and the benchmark against PostgreSQL 16, uploads the measured JSON and checks the Compose startup sequence, seeded API, ticket resolution, Streamlit health and a dashboard submission. Tests include parallel payment attempts, duplicate keys, rollback, rounding, guardrails, citations and mocked provider contracts.
 
 ### Optional configuration
 
